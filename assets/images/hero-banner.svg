@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" width="600" height="220" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="whiteSky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="55%" stop-color="#FDF9EE" />
+      <stop offset="100%" stop-color="#F7ECCE" />
+    </linearGradient>
+    <linearGradient id="goldSheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E9D08A" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#C9A13B" stop-opacity="0.06" />
+    </linearGradient>
+    <linearGradient id="domeGold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E9D08A" stop-opacity="0.72" />
+      <stop offset="55%" stop-color="#C9A13B" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#8A6A1D" stop-opacity="0.28" />
+    </linearGradient>
+    <pattern id="geoGridGold" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M24 0 L48 24 L24 48 L0 24 Z" fill="none" stroke="#C9A13B" stroke-opacity="0.16" stroke-width="1" />
+      <circle cx="24" cy="24" r="6" fill="none" stroke="#E9D08A" stroke-opacity="0.28" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="600" height="220" fill="url(#whiteSky)" />
+  <rect width="600" height="220" fill="url(#geoGridGold)" />
+  <ellipse cx="470" cy="40" rx="150" ry="95" fill="url(#goldSheen)" />
+  <path
+    d="M0 220 L0 176 L44 176 L44 152 Q64 132 84 152 L84 176 L132 176 L132 140 L140 140 L140 96 L147 72 L154 96 L154 140 L162 140 L162 176 L218 176 C228 122 268 96 300 96 C332 96 372 122 382 176 L438 176 L438 140 L446 140 L446 96 L453 72 L460 96 L460 140 L468 140 L468 176 L516 176 L516 152 Q536 132 556 152 L556 176 L600 176 L600 220 Z"
+    fill="url(#domeGold)"
+  />
+  <path
+    d="M218 176 C228 122 268 96 300 96 C332 96 372 122 382 176"
+    fill="none"
+    stroke="#8A6A1D"
+    stroke-opacity="0.55"
+    stroke-width="1.6"
+  />
+  <circle cx="300" cy="84" r="3.5" fill="#C9A13B" />
+</svg>
