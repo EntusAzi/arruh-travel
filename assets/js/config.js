@@ -18,7 +18,7 @@ window.ARRUH_CONFIG = {
     // Untuk memakai logo/foto perusahaan asli, simpan file di folder assets/images/
     // lalu ubah path di bawah ini (contoh: "assets/images/logo-asli.png").
     logoImage: "assets/images/Logo Arruh Travel 3D White Transparan.png",
-    bannerImage: "assets/images/banner.png"
+    bannerImage: "assets/images/Banner.png"
   },
 
   contact: {
