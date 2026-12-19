@@ -70,9 +70,11 @@ window.ARRUH_CONFIG = {
     {
       id: "website",
       label: "Website Resmi",
-      handle: "arruhtravel.com",
-      // Ganti dengan alamat website resmi Arruh Travel jika berbeda
-      url: "https://arruhtravel.com"
+      handle: "Segera Hadir",
+      // Website resmi masih dalam pemeliharaan; klik ikon menampilkan popup.
+      // Jika website sudah siap, isi url aslinya dan hapus maintenance: true.
+      url: "#",
+      maintenance: true
     }
   ],
 
