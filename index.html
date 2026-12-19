@@ -449,6 +449,54 @@
     </div>
   </dialog>
 
+  
+  <!-- Popup Website Resmi dalam Pemeliharaan -->
+  <dialog id="maintenance-dialog" class="modal-dialog" closedby="any" aria-labelledby="maintenance-dialog-title">
+    <div class="modal-surface">
+      <header class="modal-header">
+        <div>
+          <p class="modal-kicker">Website Resmi Arruh Travel</p>
+          <h1 id="maintenance-dialog-title">Sedang Dalam Pemeliharaan</h1>
+        </div>
+        <form method="dialog">
+          <button
+            type="submit"
+            class="modal-close-btn"
+            value="cancel"
+            aria-label="Tutup jendela pemeliharaan"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </form>
+      </header>
+      <div class="share-body">
+        <p class="share-desc">
+          Mohon maaf, website resmi Arruh Travel sedang dalam pemeliharaan dan
+          akan segera hadir dengan tampilan yang lebih baik. Sementara ini,
+          informasi paket umroh dan cek kuota seat tetap bisa Bapak/Ibu
+          dapatkan melalui WhatsApp admin resmi kami.
+        </p>
+        <div class="share-actions">
+          <a
+            class="btn btn-primary btn-full"
+            href="https://wa.me/628121201306?text=Assalamualaikum%2C%20saya%20ingin%20bertanya%20tentang%20paket%20umroh%20Arruh%20Travel."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Chat Admin via WhatsApp
+          </a>
+          <form method="dialog">
+            <button type="submit" class="btn btn-outline btn-full" value="cancel">
+              Tutup
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <!-- Accessible Live Region Toast -->
   <div id="toast-region" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>
