@@ -9,7 +9,7 @@ window.ARRUH_CONFIG = {
   brand: {
     name: "Arruh Travel",
     legalName: "PT. Arraudhah Utama Haramain",
-    badge: "Izin Resmi PPIU • Akreditasi A",
+    badge: "Izin PPIU No. 02200033125130002 • Akreditasi A",
     tagline:
       "Biro Perjalanan Ibadah Umroh & Haji yang Amanah, Nyaman, dan Sesuai Tuntunan Sunnah. Bimbingan Manasik & Muthawwif Berpengalaman.",
     greetingArabic: "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ",
@@ -66,6 +66,13 @@ window.ARRUH_CONFIG = {
       label: "Lokasi Kantor",
       handle: "Ciruas, Serang",
       url: "https://maps.app.goo.gl/VF6NhN5bFieBtU2u6"
+    },
+    {
+      id: "website",
+      label: "Website Resmi",
+      handle: "arruhtravel.com",
+      // Ganti dengan alamat website resmi Arruh Travel jika berbeda
+      url: "https://arruhtravel.com"
     }
   ],
 

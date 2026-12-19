@@ -44,6 +44,11 @@
       { tag: "path", attrs: { d: "M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z" } },
       { tag: "circle", attrs: { cx: "12", cy: "11", r: "2.5" } }
     ],
+    website: [
+      { tag: "circle", attrs: { cx: "12", cy: "12", r: "10" } },
+      { tag: "path", attrs: { d: "M2 12h20" } },
+      { tag: "path", attrs: { d: "M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" } }
+    ],
     wallet: [
       { tag: "rect", attrs: { x: "2", y: "5", width: "20", height: "14", rx: "2" } },
       { tag: "path", attrs: { d: "M2 10h20M6 15h4" } }
