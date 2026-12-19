@@ -28,8 +28,8 @@ window.ARRUH_CONFIG = {
     defaultMessage:
       "Assalamu'alaikum Admin Arruh Travel, saya ingin konsultasi mengenai paket Umroh.",
     email: "info@arruhtravel.id",
-    officeAddress: "Jl. Raya Jakarta KM. 9, Ciruas, Kabupaten Serang, Banten",
-    officeHours: "Senin – Sabtu, 08.30 – 17.00 WIB",
+    officeAddress: "Jl. Raya Jakarta No. KM 9, Citerep, Kec. Ciruas, Kabupaten Serang, Banten 42182",
+    officeHours: "Senin – Sabtu, 09.00 – 17.00 WIB",
     googleMapsUrl:
       "https://maps.app.goo.gl/VF6NhN5bFieBtU2u6"
   },
