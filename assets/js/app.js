@@ -258,9 +258,20 @@
       if (item.hidden) continue;
       const a = document.createElement("a");
       a.className = "social-btn";
-      a.href = item.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
+      if (item.maintenance) {
+        a.href = "#";
+        a.addEventListener("click", (event) => {
+          event.preventDefault();
+          const dialog = document.getElementById("maintenance-dialog");
+          if (dialog && typeof dialog.showModal === "function") {
+            dialog.showModal();
+          }
+        });
+      } else {
+        a.href = item.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
       a.setAttribute("aria-label", `${item.label} ${config.brand.name}`);
       a.appendChild(createSvg(item.id));
       bar.appendChild(a);
