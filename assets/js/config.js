@@ -22,9 +22,9 @@ window.ARRUH_CONFIG = {
   },
 
   contact: {
-    // Gunakan format internasional tanpa tanda "+" atau spasi (contoh: 628121201306)
-    whatsappNumber: "628121201306",
-    whatsappDisplay: "0812-1201-306",
+    // Gunakan format internasional tanpa tanda "+" atau spasi (contoh: 6285814446669)
+    whatsappNumber: "6285814446669",
+    whatsappDisplay: "0858-1444-6669",
     defaultMessage:
       "Assalamu'alaikum Admin Arruh Travel, saya ingin konsultasi mengenai paket Umroh.",
     email: "info@arruhtravel.id",
@@ -53,7 +53,7 @@ window.ARRUH_CONFIG = {
       id: "whatsapp",
       label: "WhatsApp",
       handle: "Admin Resmi",
-      url: "https://wa.me/628121201306"
+      url: "https://wa.me/6285814446669"
     },
     // {
     //   id: "youtube",
