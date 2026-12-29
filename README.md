@@ -14,11 +14,11 @@ Microsite resmi untuk link bio Instagram, TikTok, dan konsultasi WhatsApp **Arru
     │   ├── config.js           # Pusat data (WA, IG, TikTok, paket, FAQ, alamat)
     │   └── app.js              # Logika interaktif, form WA, & deteksi sumber UTM
     ├── images/
-    │   ├── logo-arruh.svg      # Logo profil utama (dapat diganti .png/.webp)
-    │   ├── hero-banner.svg     # Gambar banner atas (dapat diganti .jpg/.webp)
+    │   ├── logo-arruh.png      # Logo profil utama (dapat diganti .png/.webp)
+    │   ├── hero-banner2.png     # Gambar banner atas (dapat diganti .png/.webp)
     │   └── paket/              # Folder siap pakai untuk foto/poster paket Umroh
     └── icons/
-        └── favicon.svg         # Ikon tab browser
+        └── favicon.png         # Ikon tab browser
 ```
 
 ## Cara Mengganti Logo, Gambar & Tautan
