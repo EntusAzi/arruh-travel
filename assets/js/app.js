@@ -133,6 +133,42 @@
     }, 2800);
   }
 
+  function sanitizeText(value, maxLength = 120) {
+    return String(value || "")
+      .replace(/[\u0000-\u001f\u007f]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, maxLength);
+  }
+
+  function sanitizeHandle(value) {
+    return String(value || "")
+      .replace(/^@+/, "")
+      .replace(/[^a-zA-Z0-9._-]/g, "")
+      .slice(0, 40);
+  }
+
+  function sanitizeExternalUrl(rawUrl) {
+    if (!rawUrl || rawUrl === "#") return "#";
+    try {
+      const parsed = new URL(String(rawUrl), window.location.origin);
+      if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+        return parsed.href;
+      }
+    } catch {
+      // Invalid URL
+    }
+    return "#";
+  }
+
+  function sanitizeAssetPath(rawPath) {
+    const val = String(rawPath || "").trim();
+    if (!val || val.startsWith("//") || /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(val)) {
+      return "";
+    }
+    return val;
+  }
+
   async function copyToClipboard(text, successMessage) {
     try {
       if (navigator.clipboard && window.isSecureContext) {
@@ -141,8 +177,7 @@
         const helper = document.createElement("textarea");
         helper.value = text;
         helper.setAttribute("readonly", "");
-        helper.style.position = "fixed";
-        helper.style.opacity = "0";
+        helper.className = "visually-hidden";
         document.body.appendChild(helper);
         helper.select();
         document.execCommand("copy");
@@ -156,16 +191,16 @@
 
   function detectLeadSource() {
     const params = new URLSearchParams(window.location.search);
-    const utmSource = (params.get("utm_source") || "").toLowerCase();
-    const igHandle = params.get("ig");
-    const ttHandle = params.get("tiktok");
-    const ref = (params.get("ref") || "").toLowerCase();
+    const utmSource = sanitizeHandle(params.get("utm_source")).toLowerCase();
+    const igHandle = sanitizeHandle(params.get("ig"));
+    const ttHandle = sanitizeHandle(params.get("tiktok"));
+    const ref = sanitizeHandle(params.get("ref")).toLowerCase();
 
     if (utmSource === "ig" || utmSource === "instagram" || igHandle) {
       return {
         label: "Instagram",
         banner: igHandle
-          ? `Khusus Sahabat Instagram (@${igHandle.replace(/^@/, "")}) — Konsultasi Umroh Gratis`
+          ? `Khusus Sahabat Instagram (@${igHandle}) — Konsultasi Umroh Gratis`
           : "Khusus Sahabat Instagram — Konsultasi Umroh Gratis & Cek Seat"
       };
     }
@@ -173,7 +208,7 @@
       return {
         label: "TikTok",
         banner: ttHandle
-          ? `Khusus Sahabat TikTok (@${ttHandle.replace(/^@/, "")}) — Konsultasi Umroh Gratis`
+          ? `Khusus Sahabat TikTok (@${ttHandle}) — Konsultasi Umroh Gratis`
           : "Khusus Sahabat TikTok — Konsultasi Umroh Gratis & Cek Seat"
       };
     }
@@ -191,6 +226,7 @@
 
   function buildWhatsAppUrl(messageText) {
     const number = (config.contact.whatsappNumber || "").replace(/\D/g, "");
+    if (!number) return "#";
     return `https://wa.me/${number}?text=${encodeURIComponent(messageText)}`;
   }
 
@@ -217,15 +253,17 @@
     setText("sticky-wa-display", `Admin: ${config.contact.whatsappDisplay}`);
     setText("current-year", String(new Date().getFullYear()));
 
-    // Update banner & logo images from config.js
+    // Update banner & logo images from config.js only if different from initial HTML
+    const safeBanner = sanitizeAssetPath(config.brand.bannerImage);
     const bannerImg = document.getElementById("hero-banner-img");
-    if (bannerImg && config.brand.bannerImage) {
-      bannerImg.src = config.brand.bannerImage;
+    if (bannerImg && safeBanner && bannerImg.getAttribute("src") !== safeBanner) {
+      bannerImg.src = safeBanner;
     }
 
+    const safeLogo = sanitizeAssetPath(config.brand.logoImage);
     const avatarImg = document.getElementById("brand-avatar-img");
-    if (avatarImg && config.brand.logoImage) {
-      avatarImg.src = config.brand.logoImage;
+    if (avatarImg && safeLogo && avatarImg.getAttribute("src") !== safeLogo) {
+      avatarImg.src = safeLogo;
       avatarImg.alt = `Logo ${config.brand.name}`;
     }
 
@@ -238,7 +276,7 @@
 
     const mapsLink = document.getElementById("office-maps-link");
     if (mapsLink && config.contact.googleMapsUrl) {
-      mapsLink.href = config.contact.googleMapsUrl;
+      mapsLink.href = sanitizeExternalUrl(config.contact.googleMapsUrl);
     }
 
     // Source Ribbon for IG/TikTok visitors
@@ -254,6 +292,7 @@
     const bar = document.getElementById("social-bar");
     if (!bar) return;
 
+    const fragment = document.createDocumentFragment();
     for (const item of config.socials) {
       if (item.hidden) continue;
       const a = document.createElement("a");
@@ -268,14 +307,15 @@
           }
         });
       } else {
-        a.href = item.url;
+        a.href = sanitizeExternalUrl(item.url);
         a.target = "_blank";
         a.rel = "noopener noreferrer";
       }
       a.setAttribute("aria-label", `${item.label} ${config.brand.name}`);
       a.appendChild(createSvg(item.id));
-      bar.appendChild(a);
+      fragment.appendChild(a);
     }
+    bar.appendChild(fragment);
   }
 
   function openConsultWithPreset(programValue) {
@@ -298,6 +338,7 @@
     const list = document.getElementById("quick-links-list");
     if (!list) return;
 
+    const fragment = document.createDocumentFragment();
     for (const item of config.quickLinks) {
       if (item.hidden) continue;
       const li = document.createElement("li");
@@ -309,7 +350,7 @@
         control.href =
           item.action === "whatsapp"
             ? buildWhatsAppUrl(`${item.message} (Sumber: ${leadSource.label})`)
-            : item.url;
+            : sanitizeExternalUrl(item.url);
         control.target = "_blank";
         control.rel = "noopener noreferrer";
       } else {
@@ -338,8 +379,9 @@
       copy.append(titleRow);
       control.append(iconBox, copy);
       li.appendChild(control);
-      list.appendChild(li);
+      fragment.appendChild(li);
     }
+    list.appendChild(fragment);
   }
 
   function renderPackages(filter = null) {
@@ -606,12 +648,12 @@
 
     const composeMessage = () => {
       const data = new FormData(form);
-      const name = String(data.get("jamaahName") || "").trim();
-      const phone = String(data.get("jamaahPhone") || "").trim();
-      const program = String(data.get("program") || "");
-      const pax = String(data.get("pax") || "1 Jamaah");
-      const departure = String(data.get("departure") || "");
-      const notes = String(data.get("notes") || "").trim();
+      const name = sanitizeText(data.get("jamaahName"), 100);
+      const phone = sanitizeText(data.get("jamaahPhone"), 25);
+      const program = sanitizeText(data.get("program"), 80);
+      const pax = sanitizeText(data.get("pax") || "1 Jamaah", 40);
+      const departure = sanitizeText(data.get("departure"), 60);
+      const notes = sanitizeText(data.get("notes"), 300);
 
       const lines = [
         `Assalamu'alaikum Admin ${config.brand.name},`,

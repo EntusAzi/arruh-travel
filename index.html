@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#17140D">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests;"
+  >
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Arruh Travel | Konsultasi &amp; Link Resmi Umroh — PT. Arraudhah Utama Haramain</title>
   <meta
     name="description"
@@ -19,10 +24,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
     rel="stylesheet"
   >
-  <link rel="icon" href="assets/icons/logo-arruh-travel-putih.png" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/images/banner3.webp" fetchpriority="high">
+  <link rel="icon" href="assets/icons/favicon-64.png" type="image/png">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/config.js" defer></script>
   <script src="assets/js/app.js" defer></script>
@@ -38,11 +44,12 @@
         <img
           id="hero-banner-img"
           class="hero-custom-img"
-          src="assets/images/banner3.png"
+          src="assets/images/banner3.webp"
           alt=""
-          width="600"
-          height="220"
+          width="1000"
+          height="500"
           fetchpriority="high"
+          decoding="async"
         >
 
         <div class="hero-toolbar">
@@ -88,10 +95,11 @@
           <img
             id="brand-avatar-img"
             class="brand-avatar-img"
-            src="assets/images/Logo Arruh Travel 3D Black Transparan.png"
+            src="assets/images/logo-arruh-white.webp"
             alt="Logo Arruh Travel"
             width="88"
             height="88"
+            decoding="async"
           >
           <!-- <span class="verified-seal" title="Resmi &amp; Terverifikasi" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor">
@@ -306,6 +314,7 @@
             enterkeyhint="next"
             aria-describedby="name-error"
             placeholder="Contoh: Ahmad Fauzi"
+            maxlength="100"
             required
             autofocus
           >
@@ -324,6 +333,7 @@
             enterkeyhint="next"
             aria-describedby="phone-hint phone-error"
             placeholder="Contoh: 081234567890"
+            maxlength="25"
             required
           >
           <span class="field-error" id="phone-error" aria-live="polite"></span>
@@ -381,6 +391,7 @@
             id="jamaah-notes"
             name="notes"
             rows="2"
+            maxlength="300"
             placeholder="Contoh: Minta info keberangkatan dari Serang/Jakarta, atau butuh kamar double..."
           ></textarea>
         </div>

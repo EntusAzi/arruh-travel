@@ -180,6 +180,8 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
+    contain: strict;
+    transform: translateZ(0);
     background:
       radial-gradient(circle at 15% 15%, rgba(233, 208, 138, 0.24), transparent 45%),
       radial-gradient(circle at 85% 25%, rgba(201, 161, 59, 0.16), transparent 42%),
@@ -791,6 +793,7 @@
 
   .pkg-card {
     container: pkg-card / inline-size;
+    contain: layout style paint;
     padding: 1.1rem;
     border-radius: var(--radius-md);
     background-color: var(--bg-surface);
@@ -894,6 +897,7 @@
   }
 
   .trust-card {
+    contain: layout style paint;
     padding: 0.95rem;
     border-radius: var(--radius-md);
     background-color: var(--bg-surface);
@@ -984,6 +988,7 @@
 
   /* ---- Office Card ---- */
   .office-card {
+    contain: layout style paint;
     padding: 1.1rem;
     border-radius: var(--radius-md);
     background-color: var(--bg-surface);
@@ -1051,10 +1056,10 @@
     inset-inline: 0;
     z-index: 30;
     padding: 0.6rem 0.9rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
-    background-color: color-mix(in oklab, var(--bg-surface) 94%, transparent);
+    background-color: color-mix(in oklab, var(--bg-surface) 95%, transparent);
     border-block-start: 1px solid var(--border-gold);
     box-shadow: 0 -8px 24px -10px rgba(138, 106, 29, 0.16);
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(6px);
   }
 
   .sticky-cta-inner {
@@ -1088,6 +1093,7 @@
   dialog.modal-dialog {
     margin: auto;
     padding: 0;
+    contain: layout style paint;
     border: 1.5px solid var(--border-gold);
     border-radius: var(--radius-lg);
     background-color: var(--bg-surface);
@@ -1323,6 +1329,19 @@
     padding: 0 !important;
     border: 0 !important;
     white-space: nowrap !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .talbiyah-pill,
+  .icon-pill-btn,
+  .sticky-cta,
+  dialog.modal-dialog::backdrop {
+    backdrop-filter: none;
+  }
+
+  .sticky-cta {
+    background-color: var(--bg-surface);
   }
 }
 
